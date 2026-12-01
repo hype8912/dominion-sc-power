@@ -435,7 +435,7 @@ Separated from `__main__.py` so it can be imported and tested without running ar
 
 ### `units.py` and `models/units.py` — Meter units
 
-`MeterUnit` lives in `models/units.py` so `UsageRead` can use it without an import cycle; `units.py` re-exports it. `to_billing_units(quantity, unit, plan, *, therms_per_ccf)` converts Wh to kWh or ft³ to therms and raises `ValueError` when the unit doesn't measure the plan's commodity. Floats go through `str` on the way to `Decimal`. `DEFAULT_THERMS_PER_CCF` is 1.036: Dominion converts by each billing cycle's average heat content (Gas General Terms and Conditions III.B, in `docs/reference/`), which isn't published, so the default is the U.S. EIA's 24-month South Carolina average.
+`MeterUnit` lives in `models/units.py` so `UsageRead` can use it without an import cycle; `units.py` re-exports it. `to_billing_units(quantity, unit, plan, *, therms_per_ccf)` converts Wh to kWh or ft³ to therms and raises `ValueError` when the unit doesn't measure the plan's commodity. Floats go through `str` on the way to `Decimal`. `DEFAULT_THERMS_PER_CCF` is 1.038: Dominion converts by each billing cycle's average heat content (Gas General Terms and Conditions III.B, in `docs/reference/`), which isn't in the feed, so the default is the average BTU factor on one account's gas bills dated January through November 2026.
 
 ### `pricing.py` — Pricing usage
 
@@ -635,6 +635,6 @@ The ESPI specification includes a `flowDirection` field to indicate whether a re
 | Bidgely pilot ID default is hard-coded | `const.py` | Ideally discovered per account; callers can override it per instance with the `pilot_id` constructor argument. See the note in `const.py` |
 | Data is delayed 24–48 hours | External | Bidgely's metering pipeline delay; nothing the library can change. Days not yet available are absent from the feed |
 | Billing cycles before the current one are estimated | `billing.py` | Only the forecast's current cycle is known; earlier and later cycles may be a day or two off |
-| Gas therm factor is an estimate | `units.py` | Dominion's per-cycle heat content isn't published; 1.036 is a statewide average |
+| Gas therm factor is an estimate | `units.py` | Dominion's per-cycle heat content isn't published; 1.038 is the 2026 average from one account's bills |
 | A tariff change inside a billing cycle is applied day by day | `rates.py`, `billing.py` | Unverified; the tariffs say "first billing cycle of", which may mean the whole cycle switches (plan Q2) |
 | Minimum-bill floor for net-metered credits isn't modeled | `pricing.py`, `billing.py` | Deferred |

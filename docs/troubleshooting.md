@@ -278,8 +278,7 @@ accepted either way.
 **Cause:** The library estimates; it can't reproduce a bill exactly:
 - Dominion doesn't expose past billing-cycle dates, so earlier cycles are estimated and may be a day or two off,
   which moves the tier split and the daily Basic Facilities Charge.
-- Gas is converted at 1.036 therms per CCF by default. Dominion uses each cycle's measured heat content, which isn't
-  published.
+- Gas is converted at 1.038 therms per CCF by default. Dominion uses each cycle's measured heat content, which isn't in the feed.
 - `price_usage()` covers usage charges only. Fixed charges come from `fixed_charges()`, and Rate 7's demand charge is
   never priced (it is listed in `unpriced_charges`).
 - Taxes, and charges outside the rate schedule, are not included.
@@ -289,9 +288,9 @@ billing cycles, pass the dates from your bills as `BillingCycle`s instead of est
 
 ---
 
-### Gas costs are about 3.6% higher than the Home Assistant integration's
+### Gas costs are about 3.8% higher than the Home Assistant integration's
 
-**Cause:** The integration converted gas at exactly 1 therm per CCF (ft³ ÷ 100). The library's default is 1.036,
+**Cause:** The integration converted gas at exactly 1 therm per CCF (ft³ ÷ 100). The library's default is 1.038,
 closer to the heat content Dominion bills on. This is intended.
 
 ---

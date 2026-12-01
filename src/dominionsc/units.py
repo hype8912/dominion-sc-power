@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 __all__: list[str] = ["DEFAULT_THERMS_PER_CCF", "MeterUnit", "to_billing_units"]
 
-DEFAULT_THERMS_PER_CCF: Decimal = Decimal("1.036")
+DEFAULT_THERMS_PER_CCF: Decimal = Decimal("1.038")
 """Therms per hundred cubic feet (CCF) of gas used when no other factor is given.
 
 Dominion bills gas in therms while the meter reports cubic feet. Its Gas General Terms and Conditions
@@ -23,10 +23,10 @@ factor is that average BTU / 1,000 therms per CCF. It changes every billing cycl
 the Green Button feed, and is normally within 0.95 to 1.40 (the tariff's stated range of 950 to 1,400 BTU per
 cubic foot).
 
-The default, ``1.036``, is an estimate: the average heat content of natural gas delivered to South Carolina
-consumers over September 2024 to August 2026 was 1,036 BTU per cubic foot (U.S. Energy Information Administration
-monthly series ``NGA_EPG0_VGTH_SSC_BTUCF``; every month was between 1,033 and 1,041). Dominion's own figure for a
-cycle isn't published. The integration's historical ``ft³ / 100`` is a factor of exactly ``1``, which is Dominion's
+The default, ``1.038``, is an estimate: the average of the BTU factors printed on the 11 gas bills of one
+residential account dated January through November 2026 (1.033 to 1.044; the median, 1.035, was lower). It is a
+single flat value, so any one cycle can differ from it, and it comes from one account.
+The integration's historical ``ft³ / 100`` is a factor of exactly ``1``, which is Dominion's
 rounded comparison-chart figure of 1,000 BTU per cubic foot. Override the default with the ``therms_per_ccf``
 argument when you know the factor for a cycle; a gas bill shows the therms and CCF billed, and their ratio is the
 factor.

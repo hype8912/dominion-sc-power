@@ -471,13 +471,13 @@ def test_gas_uses_period_for_date(when: datetime, expected: str, plan: RatePlan)
 
 
 def test_gas_default_therm_factor() -> None:
-    """Gas is priced at the default 1.036 therms per CCF unless told otherwise."""
+    """Gas is priced at the default 1.038 therms per CCF unless told otherwise."""
     default = price_usage(RATE_32S, datetime(2026, 9, 1), 100, FT3)
-    explicit = price_usage(RATE_32S, datetime(2026, 9, 1), 100, FT3, therms_per_ccf=Decimal("1.036"))
+    explicit = price_usage(RATE_32S, datetime(2026, 9, 1), 100, FT3, therms_per_ccf=Decimal("1.038"))
     assert default is not None
     assert default == explicit
-    assert default.quantity == Decimal("1.036")
-    assert default.amount == Decimal("1.036") * Decimal("2.04149")
+    assert default.quantity == Decimal("1.038")
+    assert default.amount == Decimal("1.038") * Decimal("2.04149")
 
 
 def test_gas_therm_factor() -> None:

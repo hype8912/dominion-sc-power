@@ -122,10 +122,10 @@ def test_watt_hours_to_kwh() -> None:
 
 
 def test_cubic_feet_to_therms_default_factor() -> None:
-    """ft³ convert to therms at the default 1.036 therms per CCF (about 1,036 BTU per cubic foot)."""
-    assert Decimal("1.036") == DEFAULT_THERMS_PER_CCF
-    assert to_billing_units(100, MeterUnit.CUBIC_FOOT, RATE_32S) == Decimal("1.036")
-    assert to_billing_units(250.5, MeterUnit.CUBIC_FOOT, RATE_32S) == Decimal("2.59518")
+    """ft³ convert to therms at the default 1.038 therms per CCF (about 1,038 BTU per cubic foot)."""
+    assert Decimal("1.038") == DEFAULT_THERMS_PER_CCF
+    assert to_billing_units(100, MeterUnit.CUBIC_FOOT, RATE_32S) == Decimal("1.038")
+    assert to_billing_units(250.5, MeterUnit.CUBIC_FOOT, RATE_32S) == Decimal("2.60019")
     # A factor of exactly 1 is the integration's historical ft³ / 100.
     assert to_billing_units(250.5, MeterUnit.CUBIC_FOOT, RATE_32S, therms_per_ccf=Decimal(1)) == Decimal("2.505")
 

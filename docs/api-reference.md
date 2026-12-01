@@ -831,14 +831,14 @@ from dominionsc import DEFAULT_THERMS_PER_CCF, MeterUnit, to_billing_units
 |------|-------------|
 | `MeterUnit.WATT_HOUR` (`"Wh"`) | Electric meter unit (ESPI `uom` 72). |
 | `MeterUnit.CUBIC_FOOT` (`"ft3"`) | Gas meter unit (ESPI `uom` 119). |
-| `DEFAULT_THERMS_PER_CCF` | `Decimal("1.036")`: estimated therms per hundred cubic feet (1,036 BTU per cubic foot, the 24-month average for South Carolina gas deliveries from the U.S. EIA). The integration's historical `ft³ / 100` is a factor of exactly `1`. |
+| `DEFAULT_THERMS_PER_CCF` | `Decimal("1.038")`: estimated therms per hundred cubic feet (1,038 BTU per cubic foot, the average BTU factor on one account's 11 gas bills dated January through November 2026). The integration's historical `ft³ / 100` is a factor of exactly `1`. |
 
 `to_billing_units(quantity, unit, plan, *, therms_per_ccf=DEFAULT_THERMS_PER_CCF) -> Decimal` converts a meter
 quantity into the plan's billing unit: Wh → kWh for electric plans, ft³ → therms for gas plans. The gas factor is
 an approximation: Dominion converts using the average heat content of its gas over each billing cycle (tariff
-section III.B), which changes every cycle and is normally 0.95 to 1.40 therms per CCF. The default of 1.036 is the
-average heat content of South Carolina gas deliveries over September 2024 to August 2026 (1,033 to 1,041 in every
-month, per the EIA), not Dominion's own figure. Pass `therms_per_ccf` when you know the factor for a cycle (therms divided by CCF on a bill). It raises
+section III.B), which changes every cycle and is normally 0.95 to 1.40 therms per CCF. The default of 1.038 is the
+average of the factors printed on one account's 11 gas bills dated January through November 2026 (1.033 to 1.044),
+so a given cycle can differ. Pass `therms_per_ccf` when you know the factor for a cycle (therms divided by CCF on a bill). It raises
 `ValueError` when the unit doesn't measure the plan's commodity (for example ft³ on an electric plan).
 
 ### `rate_at()` and `price_usage()`

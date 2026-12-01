@@ -11,6 +11,9 @@ bumped for a release.
 
 ### Changed
 
+- `DEFAULT_THERMS_PER_CCF` is now 1.038 (was 1.036): the average BTU factor on one account's 11 gas bills dated
+  January through November 2026, replacing the EIA statewide estimate. Gas usage charges rise about 0.2%. Stored
+  costs change only when they are recalculated.
 - Documentation only: `docs/PRICING_API_PLAN.md` §6.1 records the `ha-dominion-sc` migration to the 0.4.0 pricing API.
 
 ## [0.4.0] - 2026-11-27

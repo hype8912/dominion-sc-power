@@ -432,9 +432,9 @@ Rules the integration can rely on:
   and the generation credit separately (`usage`, `generation`) and their net (`amount`). Generation is credited
   at the same rate as usage in that hour, and the export register's negative values can be passed as is.
 - Hourly rows re-read from the recorder carry no unit: pass `MeterUnit.WATT_HOUR` for electric accounts and
-  `MeterUnit.CUBIC_FOOT` for gas accounts. Gas is converted at `DEFAULT_THERMS_PER_CCF` (1.036 therms per CCF
+  `MeterUnit.CUBIC_FOOT` for gas accounts. Gas is converted at `DEFAULT_THERMS_PER_CCF` (1.038 therms per CCF
   unless `therms_per_ccf` is given). The integration's `/ 100` is a factor of 1, so migrating raises computed gas
-  cost by about 3.6%, which is intended: it is closer to the heat content Dominion bills on.
+  cost by about 3.8%, which is intended: it is closer to the heat content Dominion bills on.
 - Amounts are `Decimal`; convert with `float()` for statistics.
 - Re-pricing only reaches stored statistics after the user runs Recalculate History.
 
@@ -486,7 +486,7 @@ except InvalidAuth:
 |---------|-------|------|------------|
 | ELECTRIC | `UsageRead.consumption` | Watt-hours (Wh) | `to_billing_units(q, MeterUnit.WATT_HOUR, plan)` → kWh |
 | ELECTRIC (solar export) | `UsageRead.consumption` | Watt-hours (Wh), **negative** | Absolute value for energy exported |
-| GAS | `UsageRead.consumption` | Cubic feet (ft³) | `to_billing_units(q, MeterUnit.CUBIC_FOOT, plan)` → therms. The default of 1.036 therms per CCF is an estimate: Dominion uses each billing cycle's average heat content (normally 0.95 to 1.40 therms per CCF), which isn't in the feed. |
+| GAS | `UsageRead.consumption` | Cubic feet (ft³) | `to_billing_units(q, MeterUnit.CUBIC_FOOT, plan)` → therms. The default of 1.038 therms per CCF is an estimate: Dominion uses each billing cycle's average heat content (normally 0.95 to 1.40 therms per CCF), which isn't in the feed. |
 
 From 0.4.0, `UsageRead.unit` and `RegisterReads.unit` carry the unit from the feed's `espi:uom`
 (`MeterUnit.WATT_HOUR` or `MeterUnit.CUBIC_FOOT`), or `None` if the feed doesn't declare a recognized unit.
@@ -560,7 +560,7 @@ When this interface is eventually updated to return `AccountInfo` directly, `ha-
 
 0.4.0 only adds API; nothing existing changed. Two things change for the integration when it adopts the pricing API:
 
-- **Gas costs rise about 3.6%,** because the library converts at 1.036 therms per CCF and the integration converted at
+- **Gas costs rise about 3.8%,** because the library converts at 1.038 therms per CCF and the integration converted at
   exactly 1 (`ft³ / 100`). This is intended.
 - **Stored history keeps the old prices** until the user runs Recalculate History; say so in the release notes.
 

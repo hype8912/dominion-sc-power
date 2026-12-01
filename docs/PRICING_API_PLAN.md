@@ -188,7 +188,7 @@ def to_billing_units(
     """
 
 
-DEFAULT_THERMS_PER_CCF: Decimal = Decimal("1.036")  # EIA South Carolina average heat content; see open question Q1
+DEFAULT_THERMS_PER_CCF: Decimal = Decimal("1.038")  # average BTU factor on 2026 bills; see open question Q1
 ```
 
 Parser changes:
@@ -561,7 +561,7 @@ one intended difference from the integration.
 11. **Scope** (user decision): pro-rating and reconnection or seasonal-block charges are permanent non-goals (§1).
     The minimum-bill floor for net-metered credits and Q2 are deferred.
 12. **Gas therm factor** (Q1): the default is 1.036 therms per CCF, the EIA's 24-month South Carolina average, kept
-    as one flat number by user decision. A per-month table and a runtime fetch were considered and declined.
+    as one flat number by user decision. A per-month table and a runtime fetch were considered and declined. *Revised 2026-11-30: now 1.038, see Q1.*
 13. **Accuracy standard** (user direction): Dominion doesn't publish its billing math, so the library
     reverse-engineers it and aims to be as close as the evidence allows, documenting each approximation.
 
@@ -621,7 +621,12 @@ For reference, so the library API is shaped around what the integration actually
   month-by-month table from the same EIA series, and fetching the EIA page at runtime. Monthly values stay within
   about ±0.5% of the average (typically ±0.2%), the newest months are always missing from EIA's data (it publishes
   about two months behind), and the page can only be scraped, so the gain is a few cents on a typical gas bill.
-  Revisit only if Dominion's actual per-cycle factor becomes available, for example from a gas bill. Per-cycle factors, if wanted, would need
+  **Revised (2026-11-30, user decision): the flat value is 1.038.** Gas bills from one account print the factor,
+  and therms equalled CCF times the factor, rounded to a whole therm, on all 26 bills checked (October 2024 to
+  November 2026). The 11 bills dated January through November 2026 show 1.035, 1.033, 1.035, 1.034, 1.041, 1.035,
+  1.033, 1.044, 1.042, 1.043 and 1.043: mean 1.038, median 1.035. The user chose the higher of the two. Over all 26
+  bills 1.036 fits slightly better (mean 1.0371), so revisit as more bills arrive.
+  The earlier rule was to revisit only if Dominion's actual per-cycle factor becomes available, for example from a gas bill. Per-cycle factors, if wanted, would need
   `UsagePricer` to take a factor per cycle instead of one factor.
 - **Q2 — Where tariff-period changes fall within a billing cycle.** *Open, deferred (2026-11-27): not being chased
   now.* The tariffs say "bills rendered on or after" or "service rendered on or after". Today every period switches
