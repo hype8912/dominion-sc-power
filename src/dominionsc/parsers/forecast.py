@@ -34,9 +34,13 @@ def parse_forecast(payload: dict[str, Any], url: str | None = None) -> Forecast:
         end_date: date = datetime.fromisoformat(alert["currentBillUsageEndDate"]).date()
         current_date: date = datetime.fromisoformat(alert["currentBillThroughDate"]).date()
         cost_to_date: float = alert["totalCostUnbilledConsumption"]
-        forecasted_cost: float = round(
-            alert["currentCostPerDay"] * alert["numberOfDaysInCurrentBill"],
-            2,
+        # Dominion derives the projection (cost per day x days in bill) separately
+        # from the accrued total, so near cycle end the projection can come out
+        # slightly below what has already been spent. A projected cycle total can
+        # never be less than the cost already accrued, so floor it there.
+        forecasted_cost: float = max(
+            round(alert["currentCostPerDay"] * alert["numberOfDaysInCurrentBill"], 2),
+            cost_to_date,
         )
         typical_cost: float | None = alert["lastYearTotalAmount"] if alert["lastYearAmountExists"] else None
     except Exception as err:
@@ -49,4 +53,6 @@ def parse_forecast(payload: dict[str, Any], url: str | None = None) -> Forecast:
         cost_to_date=cost_to_date,
         forecasted_cost=forecasted_cost,
         typical_cost=typical_cost,
+        cost_per_day=alert["currentCostPerDay"],
+        days_in_bill=alert["numberOfDaysInCurrentBill"],
     )

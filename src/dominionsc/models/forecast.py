@@ -28,6 +28,10 @@ class Forecast:
         typical_cost: Last year's total dollar cost for the equivalent billing
             period, or ``None`` if no prior-year data is available. Useful as
             a year-over-year comparison baseline.
+        cost_per_day: Dominion's current projected cost per day, or ``None``
+            if unavailable. ``forecasted_cost`` is derived from it.
+        days_in_bill: Number of days in the current bill, or ``None`` if
+            unavailable.
 
     Example::
 
@@ -47,3 +51,5 @@ class Forecast:
     cost_to_date: float
     forecasted_cost: float
     typical_cost: float | None
+    cost_per_day: float | None = None
+    days_in_bill: int | None = None

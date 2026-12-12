@@ -166,6 +166,8 @@ class DominionSC:
             cost_to_date=forecasted_data["cost_to_date"],
             forecasted_cost=forecasted_data["forecasted_cost"],
             typical_cost=forecasted_data["typical_cost"],
+            cost_per_day=forecasted_data.get("cost_per_day"),
+            days_in_bill=forecasted_data.get("days_in_bill"),
         )
 
     async def _async_get_forecast_internal(self, session: aiohttp.ClientSession) -> dict[str, Any]:
@@ -201,6 +203,8 @@ class DominionSC:
             "cost_to_date": forecast.cost_to_date,
             "forecasted_cost": forecast.forecasted_cost,
             "typical_cost": forecast.typical_cost,
+            "cost_per_day": forecast.cost_per_day,
+            "days_in_bill": forecast.days_in_bill,
         }
 
     async def async_get_usage_reads(

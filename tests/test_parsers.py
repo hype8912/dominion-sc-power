@@ -442,3 +442,14 @@ class TestParseForecast:
             )
         )
         assert result.forecasted_cost == round(3.333 * 30, 2)
+
+    def test_forecasted_cost_floored_at_cost_to_date(self):
+        """A projection below the accrued cost is raised to the accrued cost."""
+        result = parse_forecast(
+            self._make_payload(
+                currentCostPerDay=2.26,
+                numberOfDaysInCurrentBill=31,
+                totalCostUnbilledConsumption=70.18,
+            )
+        )
+        assert result.forecasted_cost == 70.18
